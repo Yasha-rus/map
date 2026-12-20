@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Map | Yasha Z.</title>
+
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font: 16px/1.65 monospace;
+      margin: 2em;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: #fff;
+    }
+
+    pre {
+      font: inherit;
+      white-space: pre-wrap;
+    }
+
+    .item {
+      display: block;
+    }
+
+    .desc {
+      color: #aaa;
+    }
+  </style>
+</head>
+
+<body>
+<main>
+<pre>YASHAZ.COM — SITE MAP
+=====================
+
+MAIN SITE
+---------</pre>
+
+<a class="item" href="https://yashaz.com/">yashaz.com/</a>
+<span class="desc">home</span>
+
+<a class="item" href="https://yashaz.com/lab/">yashaz.com/lab/</a>
+<span class="desc">electronics &amp; experiments</span>
+
+<a class="item" href="https://yashaz.com/cpu/">yashaz.com/cpu/</a>
+<span class="desc">4-bit computer</span>
+
+<a class="item" href="https://yashaz.com/counter/">yashaz.com/counter/</a>
+<span class="desc">counter</span>
+
+<a class="item" href="https://yashaz.com/creed/">yashaz.com/creed/</a>
+<span class="desc">nicene creed</span>
+
+<a class="item" href="https://yashaz.com/contact/">yashaz.com/contact/</a>
+<span class="desc">contact</span>
+
+<a class="item" href="https://yashaz.com/other/">yashaz.com/other/</a>
+<span class="desc">other projects</span>
+
+<a class="item" href="https://yashaz.com/printer/">yashaz.com/printer/</a>
+<span class="desc">section 04</span>
+
+<div id="scheduled"></div>
+
+<pre>
+SUBDOMAINS
+----------</pre>
+
+<a class="item" href="https://hi.yashaz.com/">hi.yashaz.com</a>
+<span class="desc">random images</span>
+
+<a class="item" href="https://meow.yashaz.com/">meow.yashaz.com</a>
+<span class="desc">meow</span>
+
+<a class="item" href="https://map.yashaz.com/">map.yashaz.com</a>
+<span class="desc">you are here</span>
+
+<pre>
+---------------------
+not everything is listed here.</pre>
+
+</main>
+
+<script>
+  const scheduled = document.getElementById('scheduled');
+
+  function update() {
+    scheduled.replaceChildren();
+
+    const now = Date.now();
+
+    for (const [date, path, description] of [
+      [new Date(2027, 0, 1), '/basic/', 'BASIC interpreter'],
+      [new Date(2027, 0, 7), '/os/', 'yasha os']
+    ]) {
+      if (now < date.getTime()) continue;
+
+      const a = document.createElement('a');
+      a.className = 'item';
+      a.href = 'https://yashaz.com' + path;
+      a.textContent = 'yashaz.com' + path;
+
+      const text = document.createElement('span');
+      text.className = 'desc';
+      text.textContent = description;
+
+      scheduled.append(a, text);
+    }
+  }
+
+  update();
+  addEventListener('pageshow', update);
+</script>
+
+</body>
+</html>
